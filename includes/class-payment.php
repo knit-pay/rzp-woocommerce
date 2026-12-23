@@ -1133,8 +1133,9 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		// get payloads
 		$rzp_refund_id  = $data['payload']['refund']['entity']['id'];
 		$rzp_payment_id = $data['payload']['refund']['entity']['payment_id'];
-		$refund_amount  = round( ( $data['payload']['refund']['entity']['amount'] / 100 ), 2 );
-		$refund_reason  = $data['payload']['refund']['entity']['notes']['comment'];
+		$rzp_refund_amount = round( ( $data['payload']['refund']['entity']['amount'] / 100 ), 2 );
+		$refund_amount     = $rzp_refund_amount;
+		$refund_reason     = $data['payload']['refund']['entity']['notes']['comment'];
 
 		$wc_order_id = $data['payload']['payment']['entity']['notes']['wc_order_id'];
 		$order       = wc_get_order( absint( $wc_order_id ) );
@@ -1147,6 +1148,14 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			}
 			// If it is already marked as unpaid, ignore the event
 			if ( $order->needs_payment() === false && ! $order->has_status( 'refunded' ) && ! in_array( $rzp_refund_id, $refund_ids ) ) {
+				// The Razorpay refund can be larger than the order total when the gateway fee is
+				// collected from the customer. Record the remaining refundable amount so the order
+				// is marked refunded; the actual Razorpay amount is noted below.
+				$remaining_refund = (float) $order->get_remaining_refund_amount();
+				if ( $remaining_refund > 0 && $refund_amount > $remaining_refund ) {
+					$refund_amount = $remaining_refund;
+				}
+
 				// create refund
 				$refund = wc_create_refund(
 					[
@@ -1175,6 +1184,21 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				}
 
 				$refund_ids[] = esc_attr( $rzp_refund_id );
+
+				if ( $refund_amount < $rzp_refund_amount ) {
+					$rzp_amount_text      = html_entity_decode( wp_strip_all_tags( wc_price( $rzp_refund_amount ) ), ENT_QUOTES, 'UTF-8' );
+					$recorded_amount_text = html_entity_decode( wp_strip_all_tags( wc_price( $refund_amount ) ), ENT_QUOTES, 'UTF-8' );
+					$order->add_order_note(
+						sprintf(
+							/* translators: 1: Razorpay refund id, 2: amount refunded at Razorpay, 3: amount recorded in the order. */
+							__( 'Razorpay refund %1$s was %2$s; %3$s recorded against this order (capped at the order total).', 'rzp-woocommerce' ),
+							esc_html( $rzp_refund_id ),
+							esc_html( $rzp_amount_text ),
+							esc_html( $recorded_amount_text )
+						),
+						false
+					);
+				}
 
 				// add some order notes
 				// translators: %s: Refund id.

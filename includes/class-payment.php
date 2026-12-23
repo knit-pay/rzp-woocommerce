@@ -355,8 +355,8 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			'webhook_details'         => [
 				'title'       => __( 'Razorpay Webhook', 'rzp-woocommerce' ),
 				'type'        => 'title',
-				// translators: 1: Webhook URL of the store, 2: Authorized payment event name, 3: Refund created event name, 4: Payment link paid event name.
-				'description' => sprintf( __( 'Webhook URL: %1$sWhen you save these settings, the plugin attempts to register this webhook automatically for the "%2$s", "%3$s" and "%4$s" events. If it is not listed under Razorpay "Settings > Webhooks", add it manually with the same URL and events.', 'rzp-woocommerce' ), '<span style="color: #0073aa;">' . get_home_url() . '/wc-api/rzp-webhook/</span><br>', 'payment.authorized', 'refund.created', 'payment_link.paid' ),
+				// translators: 1: Webhook URL of the store, 2: Captured payment event name, 3: Refund created event name, 4: Payment link paid event name.
+				'description' => sprintf( __( 'Webhook URL: %1$sWhen you save these settings, the plugin attempts to register this webhook automatically for the "%2$s", "%3$s" and "%4$s" events. If it is not listed under Razorpay "Settings > Webhooks", add it manually with the same URL and events.', 'rzp-woocommerce' ), '<span style="color: #0073aa;">' . get_home_url() . '/wc-api/rzp-webhook/</span><br>', 'payment.captured', 'refund.created', 'payment_link.paid' ),
 			],
 			'webhook_enabled'         => [
 				'title'       => __( 'Razorpay Webhook:', 'rzp-woocommerce' ),
@@ -771,7 +771,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 
 				wp_safe_redirect( apply_filters( 'rzpwc_after_payment_redirect', $this->get_return_url( $order ), $order ) );
 				exit;
-			} elseif ( 'authorized' === $body['status'] || 'captured' === $body['status'] ) {
+			} elseif ( 'captured' === $body['status'] ) {
 				// Prevent payment-ID reuse.
 				$existing_order_id = wc_get_orders(
 					[
@@ -1077,7 +1077,8 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				// check signatures
 				if ( hash_equals( $expected_signature, \wp_unslash( $_SERVER['HTTP_X_RAZORPAY_SIGNATURE'] ) ) ) {
 					switch ( $data['event'] ) {
-						case 'payment.authorized':
+						case 'payment.captured':
+						case 'payment_link.paid':
 							$this->webhook_update_order( $data );
 							break;
 						case 'refund.created':
@@ -1106,7 +1107,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		
 		// check if it an order
 		if ( is_a( $order, 'WC_Order' ) ) {
-			if ( ! empty( $rzp_status ) && $rzp_status === 'authorized' && $order->needs_payment() === true ) {
+			if ( ! empty( $rzp_status ) && 'captured' === $rzp_status && $order->needs_payment() === true ) {
 				// the payment link amount must match the current order amount - otherwise the customer paid an outdated link
 				if ( ! $this->is_payment_link_amount_valid( $order, sanitize_text_field( $rzp_payment_id ) ) ) {
 					return;
@@ -1215,43 +1216,60 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		exit;
 	}
 	
-	public function auto_enable_webhook() {
-		$webhook_url        = esc_url( get_home_url( null, '/wc-api/rzp-webhook/' ) );
-		$is_webhook_enabled = 'no' !== $this->get_option( 'webhook_enabled' );
-		$webhook_secret     = $this->get_option( 'webhook_secret' );
-		$webhook_events     = [
-			'payment.authorized' => true,
-			'refund.created'     => true,
-			'payment_link.paid'  => true,
-		];
+	/**
+	 * Check whether the URL host resolves to a public IP address (IPv4 or IPv6).
+	 *
+	 * @param string $url URL to check.
+	 * @return bool
+	 */
+	public static function is_public_host( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( empty( $host ) ) {
+			return false;
+		}
 
-		$new_secret = '';
-		if ( $is_webhook_enabled ) {
-			$domain      = wp_parse_url( $webhook_url );
-			$domain_host = $domain['host'];
-			$domain_ips  = [ gethostbyname( $domain_host ) ];
-			if ( function_exists( 'dns_get_record' ) ) {
-				$domain_aaaa = @dns_get_record( $domain_host, DNS_AAAA ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-				if ( is_array( $domain_aaaa ) ) {
-					foreach ( $domain_aaaa as $domain_record ) {
+		$domain_ips = [ gethostbyname( $host ) ];
+		if ( function_exists( 'dns_get_record' ) ) {
+			$domain_aaaa = @dns_get_record( $host, DNS_AAAA ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( is_array( $domain_aaaa ) ) {
+				foreach ( $domain_aaaa as $domain_record ) {
+					if ( ! empty( $domain_record['ipv6'] ) ) {
 						$domain_ips[] = $domain_record['ipv6'];
 					}
 				}
 			}
-			$domain_ip = '';
-			foreach ( $domain_ips as $domain_ip_candidate ) {
-				if ( filter_var( $domain_ip_candidate, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
-					$domain_ip = $domain_ip_candidate;
-					break;
-				}
+		}
+
+		foreach ( $domain_ips as $domain_ip ) {
+			if ( filter_var( $domain_ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+				return true;
 			}
-			if ( '' === $domain_ip ) {
+		}
+
+		return false;
+	}
+
+	public function auto_enable_webhook( $silent = false ) {
+		$webhook_url        = esc_url( get_home_url( null, '/wc-api/rzp-webhook/' ) );
+		$is_webhook_enabled = 'no' !== $this->get_option( 'webhook_enabled' );
+		$webhook_secret     = $this->get_option( 'webhook_secret' );
+		$webhook_events     = [
+			'payment.captured'  => true,
+			'refund.created'    => true,
+			'payment_link.paid' => true,
+		];
+
+		$new_secret = '';
+		if ( $is_webhook_enabled ) {
+			if ( ! self::is_public_host( $webhook_url ) ) {
 				$this->update_option( 'webhook_enabled', 'no' );
-				?>
-				<div class="notice error is-dismissible">
-					<p><b><?php esc_html_e( 'Could not enable webhook for localhost.', 'rzp-woocommerce' ); ?></b></p>
-				</div>
-				<?php
+				if ( ! $silent ) {
+					?>
+					<div class="notice error is-dismissible">
+						<p><b><?php esc_html_e( 'Could not enable webhook for localhost.', 'rzp-woocommerce' ); ?></b></p>
+					</div>
+					<?php
+				}
 				return;
 			}
 
@@ -1306,13 +1324,16 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				$this->update_option( 'webhook_secret', $new_secret );
 				$this->webhook_secret = $new_secret;
 			}
+			$this->update_option( 'webhook_events_version', RZPWC_VERSION );
 		} else {
 			$this->log( 'Webhook Action Failed: ' . wc_print_r( $result, true ), 'error' );
-			?>
-			<div class="notice error is-dismissible">
-				<p><b><?php esc_html_e( 'Could not register the Razorpay webhook automatically. Please check the connection or configure the webhook manually from the Razorpay Dashboard.', 'rzp-woocommerce' ); ?></b></p>
-			</div>
-			<?php
+			if ( ! $silent ) {
+				?>
+				<div class="notice error is-dismissible">
+					<p><b><?php esc_html_e( 'Could not register the Razorpay webhook automatically. Please check the connection or configure the webhook manually from the Razorpay Dashboard.', 'rzp-woocommerce' ); ?></b></p>
+				</div>
+				<?php
+			}
 		}
 	}
 

@@ -224,6 +224,7 @@ final class RZPWC {
 
 		// Load payment gateway.
 		add_action( 'plugins_loaded', [ $this, 'load_gateway' ] );
+		add_action( 'init', [ $this, 'maybe_update_webhook_events' ] );
 		add_action( 'woocommerce_blocks_loaded', [ $this, 'block_support' ] );
 		
 		// Invalidate stale payment links on every order update, in every save path, even where the gateway instance is not constructed.
@@ -319,6 +320,52 @@ final class RZPWC {
 			require_once RZPWC_PATH . 'includes/class-affordability-widget.php';
 			RZP_WC_Affordability_Widget::init();
 		}
+	}
+
+	/**
+	 * Re-register the Razorpay webhook once after a plugin update so existing
+	 * installations pick up the current event list without saving the settings.
+	 */
+	public function maybe_update_webhook_events() {
+		if ( ! class_exists( 'RZP_WC_Payment_Gateway' ) ) {
+			return;
+		}
+
+		$settings = get_option( 'woocommerce_wc-razorpay_settings', [] );
+		if ( ! is_array( $settings ) || 'yes' !== ( $settings['webhook_enabled'] ?? '' ) || empty( $settings['webhook_secret'] ) ) {
+			return;
+		}
+
+		$events_version = $settings['webhook_events_version'] ?? '';
+		if ( $events_version && version_compare( $events_version, RZPWC_VERSION, '>=' ) ) {
+			return;
+		}
+
+		// A site without a public address cannot receive webhooks - do not attempt the update.
+		if ( ! RZP_WC_Payment_Gateway::is_public_host( get_home_url( null, '/wc-api/rzp-webhook/' ) ) ) {
+			return;
+		}
+
+		// Retry at most 3 times per plugin version, one day apart.
+		$attempt = $settings['webhook_events_update_attempt'] ?? [];
+		if ( ! is_array( $attempt ) || ( $attempt['version'] ?? '' ) !== RZPWC_VERSION ) {
+			$attempt = [
+				'version' => RZPWC_VERSION,
+				'count'   => 0,
+				'time'    => 0,
+			];
+		}
+		if ( (int) $attempt['count'] >= 3 || ( ! empty( $attempt['time'] ) && time() - (int) $attempt['time'] < DAY_IN_SECONDS ) ) {
+			return;
+		}
+
+		$attempt['count'] = (int) $attempt['count'] + 1;
+		$attempt['time']  = time();
+		$settings['webhook_events_update_attempt'] = $attempt;
+		update_option( 'woocommerce_wc-razorpay_settings', $settings );
+
+		$gateway = new RZP_WC_Payment_Gateway();
+		$gateway->auto_enable_webhook( true );
 	}
 
 	/**

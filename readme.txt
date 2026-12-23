@@ -27,7 +27,7 @@ It uses a Razorpay's Payment Link API integration, allowing the customer to pay 
 * WooCommerce Blocks based Checkout Support.
 * Razorpay Affordability Widget support on product pages (EMI, Cardless EMI, Pay Later & Offers).
 * Ability to send Payment Links via SMS and Email notification to customers.
-* Automatic Webhook configuration with payment.authorized, refund.created and payment_link.paid events.
+* Automatic Webhook configuration with payment.captured, refund.created and payment_link.paid events.
 * One time Payment for your website.
 * Customized "Order Received" message.
 * Mode of transaction Live and Test Mode.

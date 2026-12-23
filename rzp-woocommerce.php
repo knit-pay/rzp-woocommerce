@@ -371,38 +371,21 @@ final class RZPWC {
 		$gateway = new RZP_WC_Payment_Gateway();
 		$gateway->auto_enable_webhook( true );
 
-		delete_option( 'rzpwc_webhook_events_update_lock' );
+		WP_Upgrader::release_lock( 'rzpwc_webhook_events_update' );
 	}
 
 	/**
 	 * Acquire a short-lived lock so concurrent requests do not run the webhook
-	 * event update at the same time (same pattern as WP_Upgrader::create_lock()).
+	 * event update at the same time.
 	 *
 	 * @return bool
 	 */
 	private function lock_webhook_events_update() {
-		global $wpdb;
-		$lock_option = 'rzpwc_webhook_events_update_lock';
-		$lock_value  = time() + 5 * MINUTE_IN_SECONDS;
-
-		$locked = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare(
-				"INSERT IGNORE INTO `$wpdb->options` ( `option_name`, `option_value`, `autoload` ) VALUES ( %s, %s, 'no' )",
-				$lock_option,
-				$lock_value
-			)
-		);
-		if ( ! $locked ) {
-			$existing = (int) get_option( $lock_option );
-			if ( $existing > time() ) {
-				return false;
-			}
-			// Remove an expired lock and let a later request try again.
-			delete_option( $lock_option );
-			return false;
+		if ( ! class_exists( 'WP_Upgrader' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 		}
 
-		return true;
+		return WP_Upgrader::create_lock( 'rzpwc_webhook_events_update', 5 * MINUTE_IN_SECONDS );
 	}
 
 	/**

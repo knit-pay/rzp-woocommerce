@@ -761,7 +761,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			$order->update_status( 'failed' );
 		} elseif ( $this->id === $order->get_payment_method() && true === $order->needs_payment() ) {
 			$body = json_decode( wp_remote_retrieve_body( $response ), true );
-			if ( $order_id !== intval( $body['notes']['wc_order_id'] ) ) {
+			if ( (int) $order_id !== intval( $body['notes']['wc_order_id'] ) ) {
 				$this->log( 'Order ID mismatch!' );
 
 				// update the order status

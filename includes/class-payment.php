@@ -1455,7 +1455,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 	}
 
 	public static function update_connection_status() {
-		if ( ! ( isset( $_GET['knitpay_oauth_auth_status'] ) && current_user_can( 'manage_options' ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- External OAuth callback; CSRF validated below by binding the `state` parameter to a transient created during the connection initiated by THIS site.
+		if ( ! ( isset( $_GET['knitpay_oauth_auth_status'] ) && current_user_can( 'manage_woocommerce' ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- External OAuth callback; CSRF validated below by binding the `state` parameter to a transient created during the connection initiated by THIS site.
 			return;
 		}
 

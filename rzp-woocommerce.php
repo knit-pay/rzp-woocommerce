@@ -341,11 +341,6 @@ final class RZPWC {
 			return;
 		}
 
-		// A site without a public address cannot receive webhooks - do not attempt the update.
-		if ( ! RZP_WC_Payment_Gateway::is_public_host( get_home_url( null, '/wc-api/rzp-webhook/' ) ) ) {
-			return;
-		}
-
 		// Retry at most 3 times per plugin version, one day apart.
 		$attempt = $settings['webhook_events_update_attempt'] ?? [];
 		if ( ! is_array( $attempt ) || ( $attempt['version'] ?? '' ) !== RZPWC_VERSION ) {
@@ -359,6 +354,15 @@ final class RZPWC {
 			return;
 		}
 
+		// A site without a public address cannot receive webhooks - do not attempt the update.
+		if ( ! RZP_WC_Payment_Gateway::is_public_host( get_home_url( null, '/wc-api/rzp-webhook/' ) ) ) {
+			return;
+		}
+
+		if ( ! $this->lock_webhook_events_update() ) {
+			return;
+		}
+
 		$attempt['count'] = (int) $attempt['count'] + 1;
 		$attempt['time']  = time();
 		$settings['webhook_events_update_attempt'] = $attempt;
@@ -366,6 +370,61 @@ final class RZPWC {
 
 		$gateway = new RZP_WC_Payment_Gateway();
 		$gateway->auto_enable_webhook( true );
+
+		delete_option( 'rzpwc_webhook_events_update_lock' );
+	}
+
+	/**
+	 * Acquire a short-lived lock so concurrent requests do not run the webhook
+	 * event update at the same time (same pattern as WP_Upgrader::create_lock()).
+	 *
+	 * @return bool
+	 */
+	private function lock_webhook_events_update() {
+		global $wpdb;
+		$lock_option = 'rzpwc_webhook_events_update_lock';
+		$lock_value  = time() + 5 * MINUTE_IN_SECONDS;
+
+		$locked = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"INSERT IGNORE INTO `$wpdb->options` ( `option_name`, `option_value`, `autoload` ) VALUES ( %s, %s, 'no' )",
+				$lock_option,
+				$lock_value
+			)
+		);
+		if ( ! $locked ) {
+			$existing = (int) get_option( $lock_option );
+			if ( $existing > time() ) {
+				return false;
+			}
+			// Remove an expired lock and let a later request try again.
+			delete_option( $lock_option );
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether the automatic webhook event update has used all its attempts for
+	 * the current plugin version without succeeding.
+	 *
+	 * @return bool
+	 */
+	private function webhook_events_update_failed() {
+		$settings = get_option( 'woocommerce_wc-razorpay_settings', [] );
+		if ( ! is_array( $settings ) || 'yes' !== ( $settings['webhook_enabled'] ?? '' ) || empty( $settings['webhook_secret'] ) ) {
+			return false;
+		}
+
+		$events_version = $settings['webhook_events_version'] ?? '';
+		if ( $events_version && version_compare( $events_version, RZPWC_VERSION, '>=' ) ) {
+			return false;
+		}
+
+		$attempt = $settings['webhook_events_update_attempt'] ?? [];
+
+		return is_array( $attempt ) && ( $attempt['version'] ?? '' ) === RZPWC_VERSION && (int) ( $attempt['count'] ?? 0 ) >= 3;
 	}
 
 	/**
@@ -387,6 +446,15 @@ final class RZPWC {
 	 * Show internal admin notices.
 	 */
 	public function admin_notice() {
+		if ( current_user_can( 'manage_woocommerce' ) && $this->webhook_events_update_failed() ) {
+			$settings_url = admin_url( 'admin.php?page=wc-settings&tab=checkout&section=wc-razorpay' );
+			?>
+			<div class="notice notice-warning">
+				<p><?php echo wp_kses_post( sprintf( __( 'Razorpay webhook events could not be updated automatically. Please open the <a href="%s">Razorpay settings</a> page and save the settings once to update the webhook.', 'rzp-woocommerce' ), esc_url( $settings_url ) ) ); ?></p>
+			</div>
+			<?php
+		}
+
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}

@@ -325,6 +325,11 @@ final class RZPWC {
 	/**
 	 * Re-register the Razorpay webhook once after a plugin update so existing
 	 * installations pick up the current event list without saving the settings.
+	 *
+	 * TODO (remove after 2027-12-31, at the latest by 2028-12-31): delete this
+	 * migration - this method and its init hook, lock_webhook_events_update(),
+	 * webhook_events_update_failed() with the admin notice it drives, and the
+	 * webhook_events_version write in auto_enable_webhook().
 	 */
 	public function maybe_update_webhook_events() {
 		if ( ! class_exists( 'RZP_WC_Payment_Gateway' ) ) {

@@ -1203,9 +1203,25 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 
 		$new_secret = '';
 		if ( $is_webhook_enabled ) {
-			$domain    = wp_parse_url( $webhook_url );
-			$domain_ip = gethostbyname( $domain['host'] );
-			if ( ! filter_var( $domain_ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+			$domain      = wp_parse_url( $webhook_url );
+			$domain_host = $domain['host'];
+			$domain_ips  = [ gethostbyname( $domain_host ) ];
+			if ( function_exists( 'dns_get_record' ) ) {
+				$domain_aaaa = @dns_get_record( $domain_host, DNS_AAAA ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				if ( is_array( $domain_aaaa ) ) {
+					foreach ( $domain_aaaa as $domain_record ) {
+						$domain_ips[] = $domain_record['ipv6'];
+					}
+				}
+			}
+			$domain_ip = '';
+			foreach ( $domain_ips as $domain_ip_candidate ) {
+				if ( filter_var( $domain_ip_candidate, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+					$domain_ip = $domain_ip_candidate;
+					break;
+				}
+			}
+			if ( '' === $domain_ip ) {
 				$this->update_option( 'webhook_enabled', 'no' );
 				?>
 				<div class="notice error is-dismissible">

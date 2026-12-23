@@ -757,8 +757,10 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		if ( is_wp_error( $response ) ) {
 			$this->log( 'Error Occured while fetching payment.' );
 
-			// update the order status
-			$order->update_status( 'failed' );
+			// update the order status only while this gateway is still awaiting payment
+			if ( $this->id === $order->get_payment_method() && true === $order->needs_payment() ) {
+				$order->update_status( 'failed' );
+			}
 		} elseif ( $this->id === $order->get_payment_method() && true === $order->needs_payment() ) {
 			$body = json_decode( wp_remote_retrieve_body( $response ), true );
 			if ( (int) $order_id !== intval( $body['notes']['wc_order_id'] ) ) {

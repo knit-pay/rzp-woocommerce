@@ -1145,10 +1145,8 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			}
 			// If it is already marked as unpaid, ignore the event
 			if ( $order->needs_payment() === false && ! $order->has_status( 'refunded' ) && ! in_array( $rzp_refund_id, $refund_ids ) ) {
-				$refund_ids[] = esc_attr( $rzp_refund_id );
-				
 				// create refund
-				wc_create_refund(
+				$refund = wc_create_refund(
 					[
 						'amount'         => $refund_amount,
 						'reason'         => $refund_reason,
@@ -1159,6 +1157,22 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 						'restock_items'  => true,
 					] 
 				);
+
+				// Do not record the refund as done when WooCommerce refused it.
+				if ( is_wp_error( $refund ) ) {
+					$order->add_order_note(
+						sprintf(
+							/* translators: 1: Razorpay refund id, 2: WooCommerce error message. */
+							__( 'Razorpay refund %1$s could not be recorded in WooCommerce: %2$s', 'rzp-woocommerce' ),
+							esc_html( $rzp_refund_id ),
+							esc_html( $refund->get_error_message() )
+						),
+						false
+					);
+					return;
+				}
+
+				$refund_ids[] = esc_attr( $rzp_refund_id );
 
 				// add some order notes
 				// translators: %s: Refund id.

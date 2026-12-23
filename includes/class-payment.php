@@ -1131,7 +1131,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		// get payloads
 		$rzp_refund_id  = $data['payload']['refund']['entity']['id'];
 		$rzp_payment_id = $data['payload']['refund']['entity']['payment_id'];
-		$refund_amount  = (int) round( ( $data['payload']['refund']['entity']['amount'] / 100 ), 2 );
+		$refund_amount  = round( ( $data['payload']['refund']['entity']['amount'] / 100 ), 2 );
 		$refund_reason  = $data['payload']['refund']['entity']['notes']['comment'];
 
 		$wc_order_id = $data['payload']['payment']['entity']['notes']['wc_order_id'];

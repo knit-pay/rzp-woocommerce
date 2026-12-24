@@ -673,7 +673,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				
 				// add order note
 				// translators: 1: Refunded amount, 2: Refund id, 3: Refund reason.
-				$order->add_order_note( sprintf( __( 'Amount Refunded. Rs. %1$s<br>Refund ID: %2$s<br>Reason: %3$s', 'rzp-woocommerce' ), esc_attr( round( $body['amount'] / 100 ) ), esc_attr( $body['id'] ), esc_attr( $body['notes']['comment'] ) ), false );
+				$order->add_order_note( sprintf( __( 'Amount Refunded. Rs. %1$s<br>Refund ID: %2$s<br>Reason: %3$s', 'rzp-woocommerce' ), esc_attr( round( $body['amount'] / 100 ) ), esc_attr( $body['id'] ), esc_attr( $body['notes']['comment'] ?? '' ) ), false );
 				
 				// store refund id to meta
 				$order->update_meta_data( '_rzp_refund_id', esc_attr( $body['id'] ) );
@@ -771,7 +771,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 
 				wp_safe_redirect( apply_filters( 'rzpwc_after_payment_redirect', $this->get_return_url( $order ), $order ) );
 				exit;
-			} elseif ( 'captured' === $body['status'] ) {
+			} elseif ( 'captured' === ( $body['status'] ?? '' ) ) {
 				// Prevent payment-ID reuse.
 				$existing_order_id = wc_get_orders(
 					[
@@ -1065,6 +1065,10 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 	public function process_webhook() {
 		// Catch php input.
 		$post = file_get_contents( 'php://input' );
+		// Real Razorpay payloads are a few KB; ignore anything over 1 MB before decoding.
+		if ( strlen( $post ) > 1048576 ) {
+			return;
+		}
 		$data = json_decode( $post, true );
 		if ( json_last_error() !== 0 ) {
 			return;
@@ -1100,8 +1104,8 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 	 */
 	private function webhook_update_order( $data ) {
 		// get payloads
-		$rzp_payment_id = $data['payload']['payment']['entity']['id'];
-		$rzp_status     = $data['payload']['payment']['entity']['status'];
+		$rzp_payment_id = $data['payload']['payment']['entity']['id'] ?? '';
+		$rzp_status     = $data['payload']['payment']['entity']['status'] ?? '';
 		$wc_order_id    = $data['payload']['payment']['entity']['notes']['wc_order_id'] ?? 0;
 		$order          = wc_get_order( absint( $wc_order_id ) );
 		
@@ -1132,13 +1136,13 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 	 */
 	private function webhook_refund_order( $data ) {
 		// get payloads
-		$rzp_refund_id  = $data['payload']['refund']['entity']['id'];
-		$rzp_payment_id = $data['payload']['refund']['entity']['payment_id'];
-		$rzp_refund_amount = round( ( $data['payload']['refund']['entity']['amount'] / 100 ), 2 );
+		$rzp_refund_id  = $data['payload']['refund']['entity']['id'] ?? '';
+		$rzp_payment_id = $data['payload']['refund']['entity']['payment_id'] ?? '';
+		$rzp_refund_amount = round( ( ( $data['payload']['refund']['entity']['amount'] ?? 0 ) / 100 ), 2 );
 		$refund_amount     = $rzp_refund_amount;
-		$refund_reason     = $data['payload']['refund']['entity']['notes']['comment'];
+		$refund_reason     = $data['payload']['refund']['entity']['notes']['comment'] ?? '';
 
-		$wc_order_id = $data['payload']['payment']['entity']['notes']['wc_order_id'];
+		$wc_order_id = $data['payload']['payment']['entity']['notes']['wc_order_id'] ?? 0;
 		$order       = wc_get_order( absint( $wc_order_id ) );
 
 		// check if it an order

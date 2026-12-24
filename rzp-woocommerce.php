@@ -548,6 +548,10 @@ final class RZPWC {
 	 * Dismiss admin notices.
 	 */
 	public function dismiss_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		// Check for Rating Notice
 		if ( get_option( 'rzpwc_plugin_no_thanks_rating_notice' ) === '1'
 			&& get_option( 'rzpwc_plugin_dismissed_time' ) <= strtotime( '-10 days' ) ) {

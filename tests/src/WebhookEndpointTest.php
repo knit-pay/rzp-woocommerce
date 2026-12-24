@@ -157,6 +157,36 @@ class WebhookEndpointTest extends RzpwcTestCase {
 	}
 
 	/**
+	 * A payment.captured payload without notes is ignored.
+	 *
+	 * @return void
+	 */
+	public function test_payment_captured_event_without_notes_is_ignored() {
+		$result = $this->post_webhook( $this->payment_event( 'payment.captured', [ 'notes' => [] ] ) );
+
+		$this->assertSame( [], $result['orders'][123]['payment_complete_calls'] );
+		$this->assertSame( 'pending', $result['orders'][123]['status'] );
+	}
+
+	/**
+	 * A webhook body over the 1 MB cap is ignored before it is decoded.
+	 *
+	 * @return void
+	 */
+	public function test_oversized_body_is_ignored() {
+		$body = $this->payment_event(
+			'payment.captured',
+			[ 'notes' => [ 'wc_order_id' => '123', 'pad' => str_repeat( 'a', 1048576 ) ] ]
+		);
+		$this->assertGreaterThan( 1048576, strlen( $body ) );
+
+		$result = $this->post_webhook( $body );
+
+		$this->assertSame( [], $result['orders'][123]['payment_complete_calls'] );
+		$this->assertSame( 'pending', $result['orders'][123]['status'] );
+	}
+
+	/**
 	 * POST a webhook body to the endpoint and return the recorded state.
 	 *
 	 * @param string      $body             Raw request body.

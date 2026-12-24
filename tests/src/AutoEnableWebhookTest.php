@@ -156,7 +156,7 @@ class AutoEnableWebhookTest extends RzpwcTestCase {
 
 		$settings = get_option( 'woocommerce_wc-razorpay_settings' );
 		$this->assertSame( $secret, $settings['webhook_secret'] );
-		$this->assertSame( RZPWC_VERSION, $settings['webhook_events_version'] );
+		$this->assertSame( RZPWC::WEBHOOK_EVENTS_VERSION, $settings['webhook_events_version'] );
 		$this->assertSame( '', $output );
 	}
 

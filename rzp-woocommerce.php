@@ -52,6 +52,14 @@ final class RZPWC {
 	public $version = '2.5.0';
 
 	/**
+	 * Version of the webhook event list registered by the plugin.
+	 * Bump it whenever the event list in auto_enable_webhook() changes.
+	 *
+	 * @var string
+	 */
+	const WEBHOOK_EVENTS_VERSION = '2';
+
+	/**
 	 * Minimum version of WordPress required to run RZPWC.
 	 *
 	 * @var string
@@ -342,7 +350,7 @@ final class RZPWC {
 		}
 
 		$events_version = $settings['webhook_events_version'] ?? '';
-		if ( $events_version && version_compare( $events_version, RZPWC_VERSION, '>=' ) ) {
+		if ( $events_version && version_compare( $events_version, self::WEBHOOK_EVENTS_VERSION, '>=' ) ) {
 			return;
 		}
 
@@ -406,7 +414,7 @@ final class RZPWC {
 		}
 
 		$events_version = $settings['webhook_events_version'] ?? '';
-		if ( $events_version && version_compare( $events_version, RZPWC_VERSION, '>=' ) ) {
+		if ( $events_version && version_compare( $events_version, self::WEBHOOK_EVENTS_VERSION, '>=' ) ) {
 			return false;
 		}
 

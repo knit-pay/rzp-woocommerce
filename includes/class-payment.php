@@ -1329,7 +1329,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				$this->update_option( 'webhook_secret', $new_secret );
 				$this->webhook_secret = $new_secret;
 			}
-			$this->update_option( 'webhook_events_version', RZPWC_VERSION );
+			$this->update_option( 'webhook_events_version', RZPWC::WEBHOOK_EVENTS_VERSION );
 		} else {
 			$this->log( 'Webhook Action Failed: ' . wc_print_r( $result, true ), 'error' );
 			if ( ! $silent ) {

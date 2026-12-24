@@ -80,18 +80,18 @@ class WebhookEventsMigrationTest extends RzpwcTestCase {
 	}
 
 	/**
-	 * No-op when the events were already registered for this plugin version.
+	 * No-op when the events were already registered for the current event list version.
 	 *
 	 * @return void
 	 */
 	public function test_does_nothing_when_events_version_is_current() {
-		$this->run_migration( [ 'webhook_events_version' => RZPWC_VERSION ], $this->successful_http() );
+		$this->run_migration( [ 'webhook_events_version' => RZPWC::WEBHOOK_EVENTS_VERSION ], $this->successful_http() );
 
 		$this->assertSame( [], Rzpwc_Test_State::$http_requests );
 	}
 
 	/**
-	 * Runs when the recorded events version is older than the plugin version.
+	 * Runs when the recorded events version is older than the current event list version.
 	 *
 	 * @return void
 	 */
@@ -102,7 +102,7 @@ class WebhookEventsMigrationTest extends RzpwcTestCase {
 		$this->assertSame( 'GET', Rzpwc_Test_State::$http_requests[0]['method'] );
 		$this->assertSame( 'POST', Rzpwc_Test_State::$http_requests[1]['method'] );
 
-		$this->assertSame( RZPWC_VERSION, $settings['webhook_events_version'] );
+		$this->assertSame( RZPWC::WEBHOOK_EVENTS_VERSION, $settings['webhook_events_version'] );
 		$this->assertSame( 1, $settings['webhook_events_update_attempt']['count'] );
 		$this->assertSame( RZPWC_VERSION, $settings['webhook_events_update_attempt']['version'] );
 		$this->assertGreaterThan( 0, $settings['webhook_events_update_attempt']['time'] );
@@ -349,7 +349,7 @@ class WebhookEventsMigrationTest extends RzpwcTestCase {
 	}
 
 	/**
-	 * No warning once the events version matches the plugin version.
+	 * No warning once the events version is current.
 	 *
 	 * @return void
 	 */
@@ -357,7 +357,7 @@ class WebhookEventsMigrationTest extends RzpwcTestCase {
 		$this->admin_user( [ 'manage_woocommerce' => true ] );
 		$this->store_settings(
 			[
-				'webhook_events_version'        => RZPWC_VERSION,
+				'webhook_events_version'        => RZPWC::WEBHOOK_EVENTS_VERSION,
 				'webhook_events_update_attempt' => [
 					'version' => RZPWC_VERSION,
 					'count'   => 3,

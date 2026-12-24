@@ -451,7 +451,7 @@ final class RZPWC {
 			<?php
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 
@@ -548,7 +548,7 @@ final class RZPWC {
 	 * Dismiss admin notices.
 	 */
 	public function dismiss_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 

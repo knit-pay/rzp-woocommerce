@@ -2,6 +2,9 @@
 /.git
 /.github
 /node_modules
+/tests
+/vendor
+/wordpress
 
 LICENSE
 _config.yml
@@ -13,7 +16,9 @@ composer.lock
 package.json
 package-lock.json
 phpcs.xml
+phpunit.xml.dist
 README.md
 todo
 index.js
 webpack.config.js
+.vscode

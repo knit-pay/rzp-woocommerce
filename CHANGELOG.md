@@ -1,6 +1,19 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 2.5.0
+Release Date: Dec 24, 2026
+
+* Fix: Payments could be marked as failed on stores using legacy (posts) order storage. The order ID is now compared as an integer.
+* Fix: If fetching a payment from Razorpay fails, the order is marked as failed only when it is still awaiting payment through this gateway.
+* Fix: Payments are confirmed only after they are captured. The webhook now subscribes to the "payment.captured" and "payment_link.paid" events. Existing webhooks are updated automatically once after this update.
+* Fix: If WooCommerce refuses a refund, it is no longer recorded as refunded. The refund ID is saved only after WooCommerce accepts the refund. The recorded amount cannot exceed the remaining refundable amount, and the Razorpay amount is added as a note.
+* Fix: Refund amounts received from the Razorpay webhook keep their decimals instead of being truncated.
+* Fix: The order-received page no longer shows an error if the order cannot be loaded.
+* Fix: Shop managers can now finish the Razorpay connection they started.
+* Improvement: Webhook setup now recognises sites with only an IPv6 address as publicly reachable.
+* Improvement: If the automatic webhook update fails, the plugin tries again up to 3 times, with one day between attempts. An admin notice is shown if the update still cannot be completed.
+
 ## 2.4.0
 Release Date: Nov 3, 2026
 

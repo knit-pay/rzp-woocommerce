@@ -3,7 +3,7 @@ Contributors: knitpay, gautammkgarg, infosatech
 Tags: razorpay, qrcode, upi, payments, emi
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 Requires PHP: 7.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
@@ -81,7 +81,7 @@ Go to 'WooCommerce > Settings > Payments > Affordability Widget', enable the "Af
 
 = How to use webhook? What webhooks are supported? =
 
-When you enable the webhook in the plugin settings, the plugin generates the webhook secret automatically (if the secret field is left empty) and attempts to register the webhook when the settings are saved. It subscribes to "payment.authorized", "refund.created" and "payment_link.paid" events.
+When you enable the webhook in the plugin settings, the plugin generates the webhook secret automatically (if the secret field is left empty) and attempts to register the webhook when the settings are saved. It subscribes to "payment.captured", "refund.created" and "payment_link.paid" events.
 
 If the webhook does not appear in Razorpay 'Dashboard > Settings > Webhooks' - for example, because the automatic registration failed due to API permissions, a localhost or unreachable site URL, or a missing secret key - create it manually: enter the webhook URL shown on the plugin settings page, use the same secret in both places (you may enter any value in the plugin's webhook secret field), and select the three events mentioned above. If you want any other webhook supported, please feel free to contact us at https://www.knitpay.org/contact-us/ as it needs custom development.
 
@@ -140,6 +140,19 @@ New: Razorpay Affordability Widget on product pages and a redesigned connection 
 == Changelog ==
 
 If you like Razorpay Payment Links for WooCommerce, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/rzp-woocommerce/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
+
+= 2.5.0 =
+Release Date: Dec 24, 2026
+
+* Fix: Payments could be marked as failed on stores using legacy (posts) order storage. The order ID is now compared as an integer.
+* Fix: If fetching a payment from Razorpay fails, the order is marked as failed only when it is still awaiting payment through this gateway.
+* Fix: Payments are confirmed only after they are captured. The webhook now subscribes to the "payment.captured" and "payment_link.paid" events. Existing webhooks are updated automatically once after this update.
+* Fix: If WooCommerce refuses a refund, it is no longer recorded as refunded. The refund ID is saved only after WooCommerce accepts the refund. The recorded amount cannot exceed the remaining refundable amount, and the Razorpay amount is added as a note.
+* Fix: Refund amounts received from the Razorpay webhook keep their decimals instead of being truncated.
+* Fix: The order-received page no longer shows an error if the order cannot be loaded.
+* Fix: Shop managers can now finish the Razorpay connection they started.
+* Improvement: Webhook setup now recognises sites with only an IPv6 address as publicly reachable.
+* Improvement: If the automatic webhook update fails, the plugin tries again up to 3 times, with one day between attempts. An admin notice is shown if the update still cannot be completed.
 
 = 2.4.0 =
 Release Date: Nov 3, 2026

@@ -11,7 +11,7 @@
  * Domain Path: /languages
  * Requires at least: 5.0
  * WC requires at least: 2.4
- * WC tested up to: 9.3
+ * WC tested up to: 11.4
  * Requires Plugins: woocommerce
  * 
  * Razorpay Payment Links for WooCommerce is free software: you can redistribute it and/or modify
@@ -56,7 +56,7 @@ final class RZPWC {
 	 *
 	 * @var string
 	 */
-	private $wordpress_version = '4.6';
+	private $wordpress_version = '5.0';
 
 	/**
 	 * Minimum version of PHP required to run RZPWC.
@@ -438,7 +438,7 @@ final class RZPWC {
 			$settings_url = admin_url( 'admin.php?page=wc-settings&tab=checkout&section=wc-razorpay' );
 			?>
 			<div class="notice notice-warning">
-				<p><?php echo wp_kses_post( sprintf( __( 'Razorpay webhook events could not be updated automatically. Please open the <a href="%s">Razorpay settings</a> page and save the settings once to update the webhook.', 'rzp-woocommerce' ), esc_url( $settings_url ) ) ); ?></p>
+				<p><?php echo wp_kses_post( sprintf( /* translators: %s: URL of the Razorpay settings page. */ __( 'Razorpay webhook events could not be updated automatically. Please open the <a href="%s">Razorpay settings</a> page and save the settings once to update the webhook.', 'rzp-woocommerce' ), esc_url( $settings_url ) ) ); ?></p>
 			</div>
 			<?php
 		}

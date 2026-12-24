@@ -1,395 +1,775 @@
-# Copyright (C) 2022 KnitPay
+# Copyright (C) 2026 Team KnitPay
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Razorpay Payment Links for WooCommerce 1.1.6\n"
+"Project-Id-Version: Razorpay Payment Links for WooCommerce 2.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rzp-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-07-15T04:47:17+00:00\n"
+"POT-Creation-Date: 2026-12-24T07:19:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.5.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rzp-woocommerce\n"
 
 #. Plugin Name of the plugin
+#: rzp-woocommerce.php
 msgid "Razorpay Payment Links for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: rzp-woocommerce.php
 msgid "https://wordpress.org/plugins/rzp-woocommerce/"
 msgstr ""
 
 #. Description of the plugin
+#: rzp-woocommerce.php
 msgid "The easiest and most secure solution to collect payments with WooCommerce. Allow customers to securely pay via Razorpay (Credit/Debit Cards, NetBanking, UPI, Wallets, QR Code)."
 msgstr ""
 
 #. Author of the plugin
-msgid "Sayan Datta"
+#: rzp-woocommerce.php
+msgid "Team KnitPay"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://www.sayandatta.co.in"
+#: rzp-woocommerce.php
+msgid "https://www.knitpay.org/"
 msgstr ""
 
-#: includes/notice.php:33
-msgid "Ok, you deserve it"
-msgstr ""
-
-#: includes/notice.php:34
-msgid "I already did"
-msgstr ""
-
-#: includes/notice.php:35
-#: includes/notice.php:55
-msgid "Nope&#44; maybe later"
-msgstr ""
-
-#: includes/notice.php:53
-msgid "Donate Now"
-msgstr ""
-
-#: includes/notice.php:54
-msgid "I already donated"
-msgstr ""
-
-#: includes/payment.php:54
-msgid "Razorpay Payment Gateway"
-msgstr ""
-
-#: includes/payment.php:55
-msgid "Allow customers to securely pay via Razorpay Payment Links using Credit/Debit Cards, NetBanking, UPI, Wallets, QR Codes."
-msgstr ""
-
-#: includes/payment.php:56
+#: includes/blocks/class-blocks-support.php:80
+#: includes/class-payment.php:70
 msgid "Proceed to Payment"
 msgstr ""
 
-#: includes/payment.php:88
+#: includes/class-affordability-widget.php:154
+msgid "Razorpay is not connected. Please connect your Razorpay account before enabling the Affordability Widget."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/class-affordability-widget.php:188
+#: includes/class-affordability-widget.php:229
+#, php-format
+msgid "Could not verify the Razorpay Affordability Widget feature: %s"
+msgstr ""
+
+#: includes/class-affordability-widget.php:234
+msgid "The Razorpay Affordability Widget is enabled on your Razorpay account and will now appear on product pages."
+msgstr ""
+
+#: includes/class-affordability-widget.php:303
+msgid "The Razorpay Affordability Widget does not work in Test Mode: Razorpay provides no EMI/Pay Later/Offer data for test accounts, and its feature is reported disabled for your account in test mode. Switch the payment gateway to Live Mode to display the widget."
+msgstr ""
+
+#: includes/class-affordability-widget.php:307
+msgid "The Razorpay Affordability Widget is not enabled on your Razorpay account yet. Please activate the Affordability Suite from your Razorpay Dashboard or contact Razorpay support to enable it."
+msgstr ""
+
+#: includes/class-affordability-widget.php:321
+msgid "Razorpay Affordability Widget"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:589
+#, php-format
+msgid "The Affordability Widget is active on your product pages. Manage its settings %1$shere%2$s."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:592
+#, php-format
+msgid "The Affordability Widget is enabled, but the feature has not been verified on your Razorpay account yet. Please verify %1$shere%2$s."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:596
+#, php-format
+msgid "NEW: Display Card EMI, Cardless EMI, Pay Later and Offer information to your customers on product pages before checkout. %1$sConfigure it now%2$s."
+msgstr ""
+
+#: includes/class-affordability-widget.php:599
+#: includes/class-affordability-widget.php:693
+#: includes/class-affordability-widget.php:697
+#: includes/class-affordability-widget.php:769
+msgid "Affordability Widget"
+msgstr ""
+
+#: includes/class-affordability-widget.php:689
+#: includes/class-payment.php:68
+msgid "Razorpay Payment Gateway"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:727
+#, php-format
+msgid "Connect your Razorpay account first. %1$sConnect Razorpay%2$s"
+msgstr ""
+
+#: includes/class-affordability-widget.php:735
+msgid "The Affordability Widget does not work with Test Mode: Razorpay provides no EMI/Pay Later/Offer data for test accounts. The widget appears on product pages only when the payment gateway is in Live Mode."
+msgstr ""
+
+#: includes/class-affordability-widget.php:771
+msgid "Display the Razorpay Affordability Widget on product pages to inform your customers about EMI, Cardless EMI, Pay Later and offer based payment options before they reach checkout. The widget appears only if the Affordability feature is enabled on your Razorpay account, which is verified automatically whenever the settings are saved."
+msgstr ""
+
+#: includes/class-affordability-widget.php:774
+msgid "Affordability Widget:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:775
+#: includes/class-affordability-widget.php:791
+#: includes/class-affordability-widget.php:811
+#: includes/class-affordability-widget.php:819
+#: includes/class-affordability-widget.php:834
+#: includes/class-affordability-widget.php:849
+#: includes/class-affordability-widget.php:918
+#: includes/class-payment.php:382
+#: includes/class-payment.php:390
+#: includes/class-payment.php:398
+#: includes/class-payment.php:406
+#: includes/class-payment.php:422
+#: includes/class-payment.php:430
+msgid "Enable/Disable"
+msgstr ""
+
+#: includes/class-affordability-widget.php:777
+msgid "Enable this option to display the Razorpay Affordability Widget on product pages."
+msgstr ""
+
+#: includes/class-affordability-widget.php:782
+msgid "Widget Preview Mode:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:783
+msgid "Show widget only to administrators"
+msgstr ""
+
+#: includes/class-affordability-widget.php:785
+msgid "Enable this option to preview the widget as administrators only, before showing it to your customers."
+msgstr ""
+
+#: includes/class-affordability-widget.php:790
+msgid "Offers:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:793
+msgid "Enable this option to display offers on the widget."
+msgstr ""
+
+#: includes/class-affordability-widget.php:798
+msgid "Additional Offers:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:800
+msgid "Enter Offer IDs separated by comma, for offers that did not have the \"Show Offer on Checkout\" option enabled at the time of creation."
+msgstr ""
+
+#: includes/class-affordability-widget.php:804
+msgid "Limited Offers:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:806
+msgid "In case you want to display limited offers on the widget, enter the Offer IDs separated by comma that you want to display."
+msgstr ""
+
+#: includes/class-affordability-widget.php:810
+msgid "Show Discount Amount:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:813
+msgid "Display the exact amount of discount on offers."
+msgstr ""
+
+#: includes/class-affordability-widget.php:818
+msgid "Card EMI:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:821
+msgid "Enable this option to display Card EMI options on the widget."
+msgstr ""
+
+#: includes/class-affordability-widget.php:826
+msgid "Limited Card EMI Providers:"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:829
+#, php-format
+msgid "In case you want to display limited Card EMI options on the widget, enter the list of provider codes separated by comma. Please find the list of %1$sprovider codes%2$s here."
+msgstr ""
+
+#: includes/class-affordability-widget.php:833
+msgid "Cardless EMI:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:836
+msgid "Enable this option to display Cardless EMI options on the widget."
+msgstr ""
+
+#: includes/class-affordability-widget.php:841
+msgid "Limited Cardless EMI Providers:"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:844
+#, php-format
+msgid "In case you want to display limited Cardless EMI options on the widget, enter the list of provider codes separated by comma. Please find the list of %1$sprovider codes%2$s here."
+msgstr ""
+
+#: includes/class-affordability-widget.php:848
+msgid "Pay Later:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:851
+msgid "Enable this option to display Pay Later options on the widget."
+msgstr ""
+
+#: includes/class-affordability-widget.php:856
+msgid "Limited Pay Later Providers:"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: includes/class-affordability-widget.php:859
+#, php-format
+msgid "In case you want to display limited Pay Later options on the widget, enter the list of provider codes separated by comma. Please find the list of %1$sprovider codes%2$s here."
+msgstr ""
+
+#: includes/class-affordability-widget.php:863
+msgid "Theme Color:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:865
+msgid "Enter the 6 character hex code of the theme color. Default is blue."
+msgstr ""
+
+#: includes/class-affordability-widget.php:869
+msgid "Heading Color:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:871
+msgid "Enter the heading color based on your requirement. Default is black."
+msgstr ""
+
+#: includes/class-affordability-widget.php:875
+msgid "Heading Font Size:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:877
+msgid "Enter the font size of the heading in px. Default is 10px."
+msgstr ""
+
+#: includes/class-affordability-widget.php:881
+msgid "Content Color:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:883
+msgid "Enter the content color based on your requirement. Default is grey."
+msgstr ""
+
+#: includes/class-affordability-widget.php:887
+msgid "Content Font Size:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:889
+msgid "Enter the font size of the content in px. Default is 10px."
+msgstr ""
+
+#: includes/class-affordability-widget.php:893
+msgid "Link Color:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:895
+msgid "Enter the link color based on your requirement. Default is blue."
+msgstr ""
+
+#: includes/class-affordability-widget.php:899
+msgid "Link Font Size:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:901
+msgid "Enter the font size of the link in px. Default is 10px."
+msgstr ""
+
+#: includes/class-affordability-widget.php:905
+msgid "Footer Color:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:907
+msgid "Enter the footer color based on your requirement. Default is grey."
+msgstr ""
+
+#: includes/class-affordability-widget.php:911
+msgid "Footer Font Size:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:913
+msgid "Enter the font size of the footer in px. Default is 10px."
+msgstr ""
+
+#: includes/class-affordability-widget.php:917
+msgid "Dark Logo:"
+msgstr ""
+
+#: includes/class-affordability-widget.php:920
+msgid "Show the black text Razorpay logo in the widget footer."
+msgstr ""
+
+#: includes/class-payment.php:69
+msgid "Allow customers to securely pay using Credit/Debit Cards, NetBanking, UPI, Wallets, QR Codes via Razorpay Payment Links."
+msgstr ""
+
+#: includes/class-payment.php:106
 msgid "(Test Mode)"
 msgstr ""
 
 #. translators: %s: Link to Razorpay testing guide page
-#: includes/payment.php:90
+#: includes/class-payment.php:108
+#, php-format
 msgid "TESTING MODE ENABLED. You can use Razorpay testing accounts only. See the <a href=\"%s\" target=\"_blank\">Razorpay Testing Guide</a> for more details."
 msgstr ""
 
-#: includes/payment.php:201
+#: includes/class-payment.php:208
+msgid "Razorpay connection action could not be verified. Please try again."
+msgstr ""
+
+#: includes/class-payment.php:271
 msgid "Gateway disabled"
 msgstr ""
 
 #. translators: %s: Link to Razorpay currency page
-#: includes/payment.php:203
+#: includes/class-payment.php:274
+#, php-format
 msgid "Razorpay does not support your store currency. Please check the supported currency list from <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: includes/payment.php:217
+#: includes/class-payment.php:300
 msgid "Enable/Disable:"
 msgstr ""
 
-#: includes/payment.php:218
+#: includes/class-payment.php:301
 msgid "Enable Razorpay Payment Gateway"
 msgstr ""
 
-#: includes/payment.php:220
+#: includes/class-payment.php:303
 msgid "Enable Razorpay Payment Gateway for this website."
 msgstr ""
 
-#: includes/payment.php:225
+#: includes/class-payment.php:311
 msgid "Title:"
 msgstr ""
 
-#: includes/payment.php:227
+#: includes/class-payment.php:313
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: includes/payment.php:228
+#: includes/class-payment.php:314
 msgid "Pay with Razorpay"
 msgstr ""
 
-#: includes/payment.php:232
+#: includes/class-payment.php:318
 msgid "Description:"
 msgstr ""
 
-#: includes/payment.php:234
+#: includes/class-payment.php:320
 msgid "This controls the description which the user sees during checkout."
 msgstr ""
 
-#: includes/payment.php:236
+#: includes/class-payment.php:322
 msgid "Pay securely by Credit or Debit card or Internet Banking or UPI or QR Code or Wallets through Razorpay."
 msgstr ""
 
-#: includes/payment.php:239
+#: includes/class-payment.php:325
 msgid "Thank You Message:"
 msgstr ""
 
-#: includes/payment.php:241
+#: includes/class-payment.php:327
 msgid "This displays a message to customer after a successful payment is made."
 msgstr ""
 
-#: includes/payment.php:243
+#: includes/class-payment.php:329
 msgid "Thank you for shopping with us. Your account has been charged and your transaction is successful. We will be processing your order soon."
 msgstr ""
 
-#: includes/payment.php:246
-msgid "API Credentials"
+#: includes/class-payment.php:332
+msgid "Razorpay Connection"
 msgstr ""
 
-#: includes/payment.php:251
+#: includes/class-payment.php:337
 msgid "Razorpay API Type:"
 msgstr ""
 
-#: includes/payment.php:253
-msgid "Select the Razorpay API Type from here. Legacy API will be officially deprecated by Razorpay on March 31, 2021."
+#: includes/class-payment.php:339
+msgid "Select the Razorpay API Type here."
 msgstr ""
 
-#: includes/payment.php:257
+#: includes/class-payment.php:339
+msgid "Check which API Version to Use"
+msgstr ""
+
+#: includes/class-payment.php:343
 msgid "Standard API"
 msgstr ""
 
-#: includes/payment.php:258
+#: includes/class-payment.php:344
 msgid "Legacy API"
 msgstr ""
 
-#: includes/payment.php:262
-msgid "Live Client API Key:"
-msgstr ""
-
-#: includes/payment.php:264
-msgid "The key Id can be generated from \"API Keys\" section of Razorpay Dashboard. Use live key for live mode."
-msgstr ""
-
-#: includes/payment.php:268
-msgid "Live Client Secret Key:"
-msgstr ""
-
-#: includes/payment.php:270
-msgid "The key secret can be generated from \"API Keys\" section of Razorpay Dashboard. Use live secret for live mode."
-msgstr ""
-
-#: includes/payment.php:274
+#: includes/class-payment.php:348
 msgid "Test Mode:"
 msgstr ""
 
-#: includes/payment.php:275
+#: includes/class-payment.php:349
 msgid "Enable Test Mode"
 msgstr ""
 
-#: includes/payment.php:277
+#: includes/class-payment.php:351
 msgid "Run the Razorpay Payment Gateway in test mode."
 msgstr ""
 
-#: includes/payment.php:282
-msgid "Test Client API Key:"
-msgstr ""
-
-#: includes/payment.php:284
-msgid "The key Id can be generated from \"API Keys\" section of Razorpay Dashboard. Use test key for test mode."
-msgstr ""
-
-#: includes/payment.php:288
-msgid "Test Client Secret Key:"
-msgstr ""
-
-#: includes/payment.php:290
-msgid "The key secret can be generated from \"API Keys\" section of Razorpay Dashboard. Use test secret for test mode."
-msgstr ""
-
-#: includes/payment.php:294
+#: includes/class-payment.php:356
 msgid "Razorpay Webhook"
 msgstr ""
 
-#: includes/payment.php:296
-msgid "Webhook URL: %1$sOnly \"%2$s\" and \"%3$s\" action events are supported."
+#. translators: 1: Webhook URL of the store, 2: Captured payment event name, 3: Refund created event name, 4: Payment link paid event name.
+#: includes/class-payment.php:359
+#, php-format
+msgid "Webhook URL: %1$sWhen you save these settings, the plugin attempts to register this webhook automatically for the \"%2$s\", \"%3$s\" and \"%4$s\" events. If it is not listed under Razorpay \"Settings > Webhooks\", add it manually with the same URL and events."
 msgstr ""
 
-#: includes/payment.php:299
+#: includes/class-payment.php:362
 msgid "Razorpay Webhook:"
 msgstr ""
 
-#: includes/payment.php:300
+#: includes/class-payment.php:363
 msgid "Enable Razorpay Webhook"
 msgstr ""
 
-#: includes/payment.php:302
-msgid "Use the above webhook URL in Razorpaay \"Settings > Webhooks\"."
+#: includes/class-payment.php:365
+msgid "Use the above webhook URL in Razorpay \"Settings > Webhooks\"."
 msgstr ""
 
-#: includes/payment.php:307
+#: includes/class-payment.php:370
 msgid "Webhook Secret Key:"
 msgstr ""
 
-#: includes/payment.php:309
-msgid "The webhook secret can be generated from \"Webhooks\" section of Razorpay Dashboard."
+#: includes/class-payment.php:372
+msgid "Leave this field empty to let the plugin generate the webhook secret automatically. If you configure the webhook manually in the Razorpay Dashboard, enter the same secret here and there."
 msgstr ""
 
-#: includes/payment.php:313
+#: includes/class-payment.php:376
 msgid "Razorpay Settings"
 msgstr ""
 
-#: includes/payment.php:318
+#: includes/class-payment.php:381
 msgid "SMS Notification:"
 msgstr ""
 
-#: includes/payment.php:319
-#: includes/payment.php:327
-#: includes/payment.php:335
-#: includes/payment.php:343
-#: includes/payment.php:359
-#: includes/payment.php:367
-msgid "Enable/Disable"
-msgstr ""
-
-#: includes/payment.php:321
+#: includes/class-payment.php:384
 msgid "Enable this option to send payment links to your customer's Mobile Number as a SMS."
 msgstr ""
 
-#: includes/payment.php:326
+#: includes/class-payment.php:389
 msgid "Email Notification:"
 msgstr ""
 
-#: includes/payment.php:329
+#: includes/class-payment.php:392
 msgid "Enable this option to send payment links to your customer's Email Address as a Email."
 msgstr ""
 
-#: includes/payment.php:334
+#: includes/class-payment.php:397
 msgid "Payment Reminder:"
 msgstr ""
 
-#: includes/payment.php:337
+#: includes/class-payment.php:400
 msgid "Enable this option to send payment reminder alerts to your customers if they do not completed their payment yet. It only works when you will enable Payment Reminder from your Razorpay Account."
 msgstr ""
 
-#: includes/payment.php:342
+#: includes/class-payment.php:405
 msgid "Payment Link Auto Expire:"
 msgstr ""
 
-#: includes/payment.php:345
+#: includes/class-payment.php:408
 msgid "Enable this option to auto expire payment links depending on hold stock duration. It will work only when Stock Management is enabled in WooCommerce Settings."
 msgstr ""
 
-#: includes/payment.php:350
+#: includes/class-payment.php:413
 msgid "Payment Gateway Fees:"
 msgstr ""
 
-#: includes/payment.php:351
+#: includes/class-payment.php:414
 msgid "Collect Gateway Fees from Customer"
 msgstr ""
 
-#: includes/payment.php:353
+#: includes/class-payment.php:416
 msgid "Enable this option to collect the Razorpay Gateway Fee from your customers for the payments they make. Gateway fees will be automatically excluded if a refund is made from WordPress dashboard."
 msgstr ""
 
-#: includes/payment.php:358
+#: includes/class-payment.php:421
 msgid "Instant Refund:"
 msgstr ""
 
-#: includes/payment.php:361
+#: includes/class-payment.php:424
 msgid "Enable this option to refund instantly. It will only work if Instant Refund is enabled on your Razorpay account."
 msgstr ""
 
-#: includes/payment.php:366
+#: includes/class-payment.php:429
 msgid "Debug Mode:"
 msgstr ""
 
-#: includes/payment.php:369
+#: includes/class-payment.php:432
 msgid "Enable this option to view the detailed communication between the Gateway API and WooCommerce in a WooCommerce log file."
 msgstr ""
 
-#: includes/payment.php:456
+#: includes/class-payment.php:533
+#: includes/class-payment.php:538
 msgid "Error Occured! Please change API Type form plugin settings or contact with Site Administrator to resolve this issue."
 msgstr ""
 
-#: includes/payment.php:475
+#: includes/class-payment.php:558
 msgid "Payment is Pending against this order. URL: "
 msgstr ""
 
-#: includes/payment.php:489
+#: includes/class-payment.php:573
 msgid "Error Occured: "
 msgstr ""
 
-#: includes/payment.php:495
-msgid "Connection Error Occured! Please try again."
-msgstr ""
-
-#: includes/payment.php:534
+#: includes/class-payment.php:623
 msgid "Refund can't be initiated. Please check your plugin settings."
 msgstr ""
 
-#: includes/payment.php:553
+#: includes/class-payment.php:644
 msgid "No reason specified!"
 msgstr ""
 
 #. translators: %s: Razorpay gateway error message
-#: includes/payment.php:570
+#: includes/class-payment.php:661
+#, php-format
 msgid "Refund could not be captured: %s"
 msgstr ""
 
-#: includes/payment.php:584
+#. translators: 1: Refunded amount, 2: Refund id, 3: Refund reason.
+#: includes/class-payment.php:676
+#, php-format
 msgid "Amount Refunded. Rs. %1$s<br>Refund ID: %2$s<br>Reason: %3$s"
 msgstr ""
 
-#: includes/payment.php:594
+#: includes/class-payment.php:687
 msgid "Refund Error Occured: "
 msgstr ""
 
-#: includes/payment.php:636
+#: includes/class-payment.php:729
 msgid "Order can't be found against this payment. If the money deducted from your account, please contact with Site Administrator for further action. Thanks for your understanding."
 msgstr ""
 
-#: includes/payment.php:668
-#: includes/payment.php:821
+#. translators: 1: Payment ID.
+#: includes/class-payment.php:742
+#, php-format
+msgid "Payment (Transaction ID: %1$s) was received through a different payment link than the one stored for this order and was not processed automatically - review it manually before fulfilling the order."
+msgstr ""
+
+#: includes/class-payment.php:810
+#: includes/class-payment.php:1123
 msgid "Payment is Successful against this order.<br/>Transaction ID: "
 msgstr ""
 
 #. translators: %s: Razorpay gateway error message
-#: includes/payment.php:708
+#: includes/class-payment.php:847
+#, php-format
 msgid "Link Cancellation could not be captured: %s"
 msgstr ""
 
-#: includes/payment.php:720
+#: includes/class-payment.php:859
 msgid "Invoice Link Cancelled."
 msgstr ""
 
-#: includes/payment.php:726
+#: includes/class-payment.php:866
 msgid "Link Cancellation falied: "
 msgstr ""
 
-#: includes/payment.php:861
+#. translators: 1: Payment ID.
+#: includes/class-payment.php:948
+#, php-format
+msgid "Payment (Transaction ID: %1$s) was received against a payment link whose amount does not match the current order amount and was not processed automatically. Please review this order manually."
+msgstr ""
+
+#: includes/class-payment.php:1030
+msgid "Old payment link was removed because it no longer matched the order amount (or could not be verified). A new link will be generated on the next payment attempt."
+msgstr ""
+
+#: includes/class-payment.php:1038
+msgid "Unknown error"
+msgstr ""
+
+#. translators: %s: error message returned by Razorpay.
+#: includes/class-payment.php:1042
+#, php-format
+msgid "The old payment link could not be cancelled on Razorpay: %s"
+msgstr ""
+
+#. translators: 1: Razorpay refund id, 2: WooCommerce error message.
+#: includes/class-payment.php:1178
+#, php-format
+msgid "Razorpay refund %1$s could not be recorded in WooCommerce: %2$s"
+msgstr ""
+
+#. translators: 1: Razorpay refund id, 2: amount refunded at Razorpay, 3: amount recorded in the order.
+#: includes/class-payment.php:1195
+#, php-format
+msgid "Razorpay refund %1$s was %2$s; %3$s recorded against this order (capped at the order total)."
+msgstr ""
+
+#. translators: %s: Refund id.
+#: includes/class-payment.php:1206
+#, php-format
 msgid "Order amount is refunded.<br/>Refund ID: %s"
 msgstr ""
 
-#: includes/payment.php:892
+#: includes/class-payment.php:1274
 msgid "Could not enable webhook for localhost."
 msgstr ""
 
-#: includes/payment.php:900
-msgid "Please enter the webhook secret."
+#: includes/class-payment.php:1338
+msgid "Could not register the Razorpay webhook automatically. Please check the connection or configure the webhook manually from the Razorpay Dashboard."
 msgstr ""
 
-#: rzp-woocommerce.php:94
-msgid "Settings"
+#: includes/class-payment.php:1785
+msgid "Live Server"
 msgstr ""
 
-#: rzp-woocommerce.php:108
+#: includes/class-payment.php:1786
+msgid "Processes real payments to your bank account."
+msgstr ""
+
+#: includes/class-payment.php:1788
+msgid "Connect Razorpay (Live)"
+msgstr ""
+
+#: includes/class-payment.php:1791
+msgid "Test Server"
+msgstr ""
+
+#: includes/class-payment.php:1792
+msgid "Processes demo transactions using Razorpay test accounts."
+msgstr ""
+
+#: includes/class-payment.php:1793
+msgid "Connect Razorpay (Test)"
+msgstr ""
+
+#: includes/class-payment.php:1820
+msgid "Razorpay Account Connection"
+msgstr ""
+
+#: includes/class-payment.php:1822
+msgid "Connect your Razorpay account below. You will be redirected to Razorpay to authorize the connection and return here automatically."
+msgstr ""
+
+#: includes/class-payment.php:1837
+msgid "Currently in use"
+msgstr ""
+
+#: includes/class-payment.php:1848
+msgid "Connected (Deprecated API Keys)"
+msgstr ""
+
+#: includes/class-payment.php:1850
+msgid "Connected"
+msgstr ""
+
+#: includes/class-payment.php:1859
+msgid "Manual API keys are deprecated. Reconnect your Razorpay account to complete the migration and keep collecting payments in this mode."
+msgstr ""
+
+#: includes/class-payment.php:1864
+msgid "The access token is pending refresh; it renews automatically."
+msgstr ""
+
+#. translators: %s: Token expiry date and time.
+#: includes/class-payment.php:1867
+#, php-format
+msgid "Access token is valid till %s. It refreshes automatically."
+msgstr ""
+
+#: includes/class-payment.php:1874
+msgid "Reconnect with Razorpay"
+msgstr ""
+
+#: includes/class-payment.php:1876
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-payment.php:1881
+msgid "Not connected"
+msgstr ""
+
+#. translators: WordPress Version
+#: rzp-woocommerce.php:127
+#, php-format
+msgid "You are using the outdated WordPress, please update it to version %s or higher."
+msgstr ""
+
+#. translators: PHP Version
+#: rzp-woocommerce.php:133
+#, php-format
+msgid "Razorpay Payment Links for WooCommerce requires PHP version %s or above. Please update PHP to run this plugin."
+msgstr ""
+
+#: rzp-woocommerce.php:251
+msgid "Disconnect your Razorpay account in this mode? Payments in this mode will stop working."
+msgstr ""
+
+#: rzp-woocommerce.php:252
+msgid "Razorpay is not connected in Live Mode yet. Would you like to connect it now?"
+msgstr ""
+
+#: rzp-woocommerce.php:253
+msgid "Razorpay is not connected in Test Mode yet. Would you like to connect it now?"
+msgstr ""
+
+#: rzp-woocommerce.php:274
 msgid "Support"
 msgstr ""
 
-#: rzp-woocommerce.php:109
+#: rzp-woocommerce.php:275
 msgid "FAQ"
 msgstr ""
 
-#: rzp-woocommerce.php:110
-msgid "Donate"
+#: rzp-woocommerce.php:288
+msgid "Settings"
 msgstr ""
 
-#: rzp-woocommerce.php:124
-msgid "Your version of PHP is below the minimum version of PHP required by Razorpay Payment Links for WooCommerce plugin. Please contact your host and request that your version be upgraded to 5.6 or later."
+#. translators: %s: URL of the Razorpay settings page.
+#: rzp-woocommerce.php:441
+#, php-format
+msgid "Razorpay webhook events could not be updated automatically. Please open the <a href=\"%s\">Razorpay settings</a> page and save the settings once to update the webhook."
 msgstr ""
 
 #. translators: %s: Plugin Details. 1. Plugin Name, 2. Plugin Version, 3. Plugin Settings
-#: rzp-woocommerce.php:132
+#: rzp-woocommerce.php:457
+#, php-format
 msgid "Thanks for installing %1$s v%2$s plugin. Click <a href=\"%3$s\">here</a> to configure plugin settings."
+msgstr ""
+
+#: rzp-woocommerce.php:479
+msgid "Ok, you deserve it"
+msgstr ""
+
+#: rzp-woocommerce.php:480
+msgid "I already did"
+msgstr ""
+
+#: rzp-woocommerce.php:481
+#: rzp-woocommerce.php:502
+msgid "Nope&#44; maybe later"
+msgstr ""
+
+#: rzp-woocommerce.php:500
+msgid "Donate Now"
+msgstr ""
+
+#: rzp-woocommerce.php:501
+msgid "I already donated"
 msgstr ""

@@ -49,6 +49,26 @@ class PublicHostTest extends RzpwcTestCase {
 	}
 
 	/**
+	 * A public IPv6 literal (bracketed in the URL) is a public host.
+	 *
+	 * @return void
+	 */
+	public function test_public_ipv6_literal_is_public() {
+		$this->assertTrue( RZP_WC_Payment_Gateway::is_public_host( 'http://[2606:4700:4700::1111]/wc-api/rzp-webhook/' ) );
+	}
+
+	/**
+	 * Loopback and private IPv6 literals are not public.
+	 *
+	 * @return void
+	 */
+	public function test_non_public_ipv6_literals_are_rejected() {
+		$this->assertFalse( RZP_WC_Payment_Gateway::is_public_host( 'http://[::1]/wc-api/rzp-webhook/' ) );
+		$this->assertFalse( RZP_WC_Payment_Gateway::is_public_host( 'http://[fe80::1]/wc-api/rzp-webhook/' ) );
+		$this->assertFalse( RZP_WC_Payment_Gateway::is_public_host( 'http://[fd00::1]/wc-api/rzp-webhook/' ) );
+	}
+
+	/**
 	 * A URL without a host is not a public host.
 	 *
 	 * @return void

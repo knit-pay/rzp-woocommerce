@@ -85,4 +85,22 @@ class OrderIdComparisonTest extends RzpwcTestCase {
 
 		$this->assert_order_not_paid( $result, 123, 'failed' );
 	}
+
+	/**
+	 * A payment without a wc_order_id note is not applied to the order.
+	 *
+	 * @return void
+	 */
+	public function test_payment_without_notes_fails_the_order() {
+		$result = $this->run_scenario(
+			$this->capture_scenario(
+				[
+					'http' => [ [ 'json' => $this->payment_entity( [ 'notes' => [] ] ) ] ],
+				]
+			)
+		);
+
+		$this->assert_order_not_paid( $result, 123, 'failed' );
+		$this->assertSame( [ 'failed' ], $result['orders'][123]['status_updates'] );
+	}
 }

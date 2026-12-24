@@ -763,7 +763,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			}
 		} elseif ( $this->id === $order->get_payment_method() && true === $order->needs_payment() ) {
 			$body = json_decode( wp_remote_retrieve_body( $response ), true );
-			if ( (int) $order_id !== intval( $body['notes']['wc_order_id'] ) ) {
+			if ( (int) $order_id !== intval( $body['notes']['wc_order_id'] ?? 0 ) ) {
 				$this->log( 'Order ID mismatch!' );
 
 				// update the order status
@@ -1102,7 +1102,7 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		// get payloads
 		$rzp_payment_id = $data['payload']['payment']['entity']['id'];
 		$rzp_status     = $data['payload']['payment']['entity']['status'];
-		$wc_order_id    = $data['payload']['payment']['entity']['notes']['wc_order_id'];
+		$wc_order_id    = $data['payload']['payment']['entity']['notes']['wc_order_id'] ?? 0;
 		$order          = wc_get_order( absint( $wc_order_id ) );
 		
 		// check if it an order
@@ -1226,6 +1226,11 @@ class RZP_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		$host = wp_parse_url( $url, PHP_URL_HOST );
 		if ( empty( $host ) ) {
 			return false;
+		}
+
+		$host = trim( $host, '[]' );
+		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			return (bool) filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
 		}
 
 		$domain_ips = [ gethostbyname( $host ) ];
